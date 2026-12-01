@@ -289,7 +289,7 @@
   .viewer-close:active{ transform:scale(.94); }
   .viewer-close:focus-visible{ outline:2px solid rgba(240,200,140,.7); outline-offset:2px; }
   .viewer-close svg{ width:16px; height:16px; }
-  .viewer-scroll{ flex:1; min-height:0; overflow-y:auto; padding:2px 2px 44px; -webkit-overflow-scrolling:touch; }
+  .viewer-scroll{ flex:1; min-height:0; overflow-y:auto; padding:2px 2px 44px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; overscroll-behavior-y:contain; }
   .viewer-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .viewer-grid figure{ margin:0; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); }
   .viewer.show .viewer-grid figure{ animation:photoIn .6s cubic-bezier(.22,.8,.3,1) both; animation-delay:var(--d,0ms); }
@@ -313,17 +313,23 @@
   .book-form{ position:relative; margin-top:26px; display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
   .field label{ display:block; font-size:12px; letter-spacing:.22em; color:#c8ab7f; font-weight:700; margin-bottom:9px; }
   .field input, .field select{
-    width:100%; box-sizing:border-box; min-height:52px;
+    width:100%; box-sizing:border-box; height:52px; min-height:52px;
     background:rgba(255,246,230,.08); color:#f6ecdb;
     border:1px solid rgba(240,210,160,.26); border-radius:16px; corner-shape:squircle;
-    padding:12px 14px; font-size:15.5px; outline:none;
+    padding:0 14px; font-size:15.5px; line-height:1.2; outline:none;
     transition:border-color .2s ease, background .2s ease;
+  }
+  .field input[type="date"]{ color-scheme:dark; }
+  .field select{
+    appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:38px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23c8ab7f' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; background-size:12px 8px;
   }
   .field select option{ color:#2c2117; }
   .field input:focus, .field select:focus{ border-color:rgba(240,200,140,.65); }
   .field input:focus-visible, .field select:focus-visible{ outline:2px solid rgba(240,200,140,.5); outline-offset:2px; }
   .gen-btn{
-    min-height:52px; border:none; cursor:pointer; white-space:nowrap;
+    height:52px; min-height:52px; border:none; cursor:pointer; white-space:nowrap;
     background:#e9c491; color:#33220f; font-size:15px; font-weight:700; letter-spacing:.06em;
     padding:12px 24px; border-radius:16px; corner-shape:squircle;
     transition:transform .15s ease, filter .15s ease;
@@ -508,18 +514,18 @@
         </div>
         <div class="groups">
           <button class="group-card sq-sm" type="button" data-group="1" aria-haspopup="dialog">
-            <img src="assets/g1-cover.jpg" alt="第一组封面照片" loading="lazy" draggable="false" />
-            <span class="group-name">第一组</span>
+            <img src="assets/g1-cover.jpg" alt="第 I 组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">I</span>
             <span class="group-hint">点开看</span>
           </button>
           <button class="group-card sq-sm" type="button" data-group="2" aria-haspopup="dialog">
-            <img src="assets/g2-cover.jpg" alt="第二组封面照片" loading="lazy" draggable="false" />
-            <span class="group-name">第二组</span>
+            <img src="assets/g2-cover.jpg" alt="第 II 组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">II</span>
             <span class="group-hint">点开看</span>
           </button>
           <button class="group-card sq-sm" type="button" data-group="3" aria-haspopup="dialog">
-            <img src="assets/g3-cover.jpg" alt="第三组封面照片" loading="lazy" draggable="false" />
-            <span class="group-name">第三组</span>
+            <img src="assets/g3-cover.jpg" alt="第 III 组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">III</span>
             <span class="group-hint">点开看</span>
           </button>
         </div>
@@ -568,7 +574,7 @@
     <div class="viewer-panel">
       <div class="viewer-inner">
         <div class="viewer-head">
-          <span class="viewer-title" id="viewerTitle">第一组</span>
+          <span class="viewer-title" id="viewerTitle">I</span>
           <button class="viewer-close" id="viewerClose" type="button" aria-label="关闭">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
@@ -663,7 +669,7 @@
     var viewerEmpty = document.getElementById('viewerEmpty');
     var viewerScroll = document.getElementById('viewerScroll');
     var viewerCloseBtn = document.getElementById('viewerClose');
-    var GROUP_NAMES = { 1:'第一组', 2:'第二组', 3:'第三组' };
+    var GROUP_NAMES = { 1:'I', 2:'II', 3:'III' };
     var MAX_PHOTOS = 12;
     var groupCache = {};
     var closeTimer = null;
