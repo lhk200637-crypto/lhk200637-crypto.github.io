@@ -223,10 +223,80 @@
   .step h4{ margin:12px 0 0; font-size:16px; font-weight:700; letter-spacing:.04em; }
   .flow-note{ margin-top:16px; font-size:13.5px; color:var(--ink-soft); line-height:1.8; }
 
-  /* ---------- gallery ---------- */
-  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .gallery figure{ margin:0; overflow:hidden; position:relative; aspect-ratio:4/3; box-shadow:0 18px 44px rgba(90,58,18,.20); }
-  .gallery img{ display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.13) saturate(1.04); }
+  /* ---------- photo groups ---------- */
+  .groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .group-card{
+    position:relative; display:block; width:100%; padding:0; border:none; cursor:pointer;
+    overflow:hidden; aspect-ratio:4/3; text-align:left; background:var(--bg-deep);
+    box-shadow:0 18px 44px rgba(90,58,18,.20);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .group-card:hover{ transform:translateY(-3px); box-shadow:0 26px 54px rgba(90,58,18,.26); }
+  .group-card:active{ transform:scale(.985); }
+  .group-card:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; }
+  .group-card img{ display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.13) saturate(1.04); }
+  .group-card::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:48%; pointer-events:none;
+    background:linear-gradient(180deg, transparent, rgba(30,19,8,.55));
+  }
+  .group-name{
+    position:absolute; left:15px; bottom:13px; z-index:1;
+    font-family:"Noto Serif SC","Songti SC",serif; font-weight:900; font-size:19px; letter-spacing:.16em;
+    color:#fff7e9; text-shadow:0 1px 10px rgba(30,18,6,.45);
+  }
+  .group-hint{
+    position:absolute; right:12px; bottom:12px; z-index:1;
+    font-size:11.5px; letter-spacing:.12em; color:#fff3dd;
+    background:rgba(38,26,14,.42); border:1px solid rgba(255,244,224,.28);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    padding:5px 11px; border-radius:999px; corner-shape:squircle;
+  }
+
+  /* ---------- group viewer (overlay) ---------- */
+  .viewer{ position:fixed; inset:0; z-index:80; visibility:hidden; }
+  .viewer.mounted{ visibility:visible; }
+  .viewer-backdrop{
+    position:absolute; inset:0; background:rgba(24,15,6,.78);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2); backdrop-filter:blur(14px) saturate(1.2);
+    opacity:0; transition:opacity .38s ease;
+  }
+  .viewer.show .viewer-backdrop{ opacity:1; }
+  .viewer-panel{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    opacity:0; transform:translateY(16px) scale(.965);
+    transition:opacity .4s ease, transform .48s cubic-bezier(.22,.9,.26,1);
+  }
+  .viewer.show .viewer-panel{ opacity:1; transform:none; }
+  .viewer-inner{
+    width:100%; max-width:880px; margin:0 auto; padding:0 20px;
+    display:flex; flex-direction:column; flex:1; min-height:0;
+  }
+  .viewer-head{
+    flex:none; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:22px 2px 16px;
+  }
+  .viewer-title{
+    font-family:"Noto Serif SC","Songti SC",serif; font-weight:900;
+    font-size:24px; letter-spacing:.16em; color:#f8eeda;
+  }
+  .viewer-close{
+    flex:none; width:44px; height:44px; border-radius:50%; corner-shape:squircle; cursor:pointer;
+    display:grid; place-items:center;
+    background:rgba(255,246,230,.1); border:1px solid rgba(240,210,160,.35); color:#f6ecdb;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .viewer-close:hover{ background:rgba(255,246,230,.18); }
+  .viewer-close:active{ transform:scale(.94); }
+  .viewer-close:focus-visible{ outline:2px solid rgba(240,200,140,.7); outline-offset:2px; }
+  .viewer-close svg{ width:16px; height:16px; }
+  .viewer-scroll{ flex:1; min-height:0; overflow-y:auto; padding:2px 2px 44px; -webkit-overflow-scrolling:touch; }
+  .viewer-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .viewer-grid figure{ margin:0; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+  .viewer.show .viewer-grid figure{ animation:photoIn .6s cubic-bezier(.22,.8,.3,1) both; animation-delay:var(--d,0ms); }
+  .viewer-grid img{ display:block; width:100%; height:auto; }
+  @keyframes photoIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  .viewer-empty{ margin:0; padding:52px 0; text-align:center; font-size:14.5px; line-height:1.9; color:#d8c6ab; }
+  @media (max-width:720px){ .viewer-grid{ grid-template-columns:1fr; } }
 
 
   /* ---------- booking ---------- */
@@ -300,7 +370,7 @@
   .wechat-row .copy-btn{ margin-left:auto; min-height:40px; padding:8px 18px; }
 
   /* photos are view-only for visitors: no dragging them out of the page */
-  .gallery img, .hero-photo img{ -webkit-user-drag:none; user-select:none; -webkit-user-select:none; }
+  .group-card img, .viewer-grid img, .hero-photo img{ -webkit-user-drag:none; user-select:none; -webkit-user-select:none; }
 
   footer{
     margin-top:48px; text-align:center; font-size:12.5px; line-height:2; color:var(--ink-faint); letter-spacing:.1em;
@@ -316,8 +386,7 @@
     .includes li:nth-last-child(-n+2){ border-bottom:1px solid var(--paper-line); }
     .includes li:last-child{ border-bottom:none; }
     .flow{ grid-template-columns:1fr 1fr; }
-    .gallery{ grid-template-columns:1fr 1fr; }
-    .gallery figure:first-child{ grid-column:1 / -1; }
+    .groups{ grid-template-columns:1fr; }
     .book-form{ grid-template-columns:1fr; }
     .gen-btn{ width:100%; }
     .price-num{ text-align:left; }
@@ -325,6 +394,9 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
+    .group-card{ transition:none; }
+    .viewer-backdrop, .viewer-panel{ transition:none; }
+    .viewer.show .viewer-grid figure{ animation:none; }
   }
 </style>
 </head>
@@ -434,16 +506,22 @@
           <span class="line"></span>
           <span class="en">PHOTOS</span>
         </div>
-        <div class="gallery">
-          <figure class="sq-sm">
-            <img src="assets/work1.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work1" />
-          </figure>
-          <figure class="sq-sm">
-            <img src="assets/work2.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work2" />
-          </figure>
-          <figure class="sq-sm">
-            <img src="assets/work3.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work3" />
-          </figure>
+        <div class="groups">
+          <button class="group-card sq-sm" type="button" data-group="1" aria-haspopup="dialog">
+            <img src="assets/g1-cover.jpg" alt="第一组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">第一组</span>
+            <span class="group-hint">点开看</span>
+          </button>
+          <button class="group-card sq-sm" type="button" data-group="2" aria-haspopup="dialog">
+            <img src="assets/g2-cover.jpg" alt="第二组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">第二组</span>
+            <span class="group-hint">点开看</span>
+          </button>
+          <button class="group-card sq-sm" type="button" data-group="3" aria-haspopup="dialog">
+            <img src="assets/g3-cover.jpg" alt="第三组封面照片" loading="lazy" draggable="false" />
+            <span class="group-name">第三组</span>
+            <span class="group-hint">点开看</span>
+          </button>
         </div>
       </section>
 
@@ -482,6 +560,25 @@
         <div class="wm-sub">SATURDAY STUDIO</div>
       </div>
     </footer>
+  </div>
+
+  <!-- ===== 组内照片查看层 ===== -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="作品照片" aria-hidden="true">
+    <div class="viewer-backdrop" id="viewerBackdrop"></div>
+    <div class="viewer-panel">
+      <div class="viewer-inner">
+        <div class="viewer-head">
+          <span class="viewer-title" id="viewerTitle">第一组</span>
+          <button class="viewer-close" id="viewerClose" type="button" aria-label="关闭">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="viewer-scroll" id="viewerScroll">
+          <div class="viewer-grid" id="viewerGrid"></div>
+          <p class="viewer-empty" id="viewerEmpty" hidden>这一组还没有照片。</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status">已复制，粘贴发我就行</div>
@@ -554,6 +651,107 @@
       draft.appendChild(actions);
       draft.classList.add('show');
       draft.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+
+    /* ----- photo groups viewer -----
+       Files live in assets/: cover gX-cover.jpg, photos gX-01.jpg … gX-12.jpg.
+       Each candidate is probed; missing files are skipped silently so a group
+       can hold any number of photos without touching the page. */
+    var viewer = document.getElementById('viewer');
+    var viewerTitle = document.getElementById('viewerTitle');
+    var viewerGrid = document.getElementById('viewerGrid');
+    var viewerEmpty = document.getElementById('viewerEmpty');
+    var viewerScroll = document.getElementById('viewerScroll');
+    var viewerCloseBtn = document.getElementById('viewerClose');
+    var GROUP_NAMES = { 1:'第一组', 2:'第二组', 3:'第三组' };
+    var MAX_PHOTOS = 12;
+    var groupCache = {};
+    var closeTimer = null;
+    var openToken = 0;
+    var viewerOpen = false;
+    var lastTrigger = null;
+
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+    function probeGroup(gid, cb){
+      if(groupCache[gid]){ cb(groupCache[gid]); return; }
+      var found = [], pending = MAX_PHOTOS;
+      function step(){
+        if(--pending === 0){
+          found.sort(function(a, b){ return a.idx - b.idx; });
+          groupCache[gid] = found;
+          cb(found);
+        }
+      }
+      for(var i = 1; i <= MAX_PHOTOS; i++){
+        (function(idx){
+          var src = 'assets/g' + gid + '-' + pad2(idx) + '.jpg';
+          var probe = new Image();
+          probe.onload = function(){ found.push({ idx: idx, src: src }); step(); };
+          probe.onerror = function(){ step(); };
+          probe.src = src;
+        })(i);
+      }
+    }
+
+    function openGroup(gid, trigger){
+      var token = ++openToken;
+      lastTrigger = trigger || null;
+      viewerTitle.textContent = GROUP_NAMES[gid] || '';
+      viewerGrid.innerHTML = '';
+      viewerEmpty.hidden = true;
+      viewerScroll.scrollTop = 0;
+      clearTimeout(closeTimer);
+      viewer.classList.add('mounted');
+      viewer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      viewerOpen = true;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ viewer.classList.add('show'); });
+      });
+      probeGroup(gid, function(list){
+        if(!viewerOpen || token !== openToken) return;
+        viewerGrid.innerHTML = '';
+        list.forEach(function(item, n){
+          var fig = document.createElement('figure');
+          fig.className = 'sq-sm';
+          fig.style.setProperty('--d', Math.min(n * 70, 770) + 'ms');
+          var im = document.createElement('img');
+          im.src = item.src;
+          im.alt = (GROUP_NAMES[gid] || '') + '照片';
+          im.draggable = false;
+          if(n > 1) im.loading = 'lazy';
+          fig.appendChild(im);
+          viewerGrid.appendChild(fig);
+        });
+        viewerEmpty.hidden = list.length > 0;
+      });
+      viewerCloseBtn.focus({ preventScroll: true });
+    }
+
+    function closeViewer(){
+      if(!viewerOpen) return;
+      viewerOpen = false;
+      openToken++;
+      viewer.classList.remove('show');
+      viewer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      closeTimer = setTimeout(function(){ viewer.classList.remove('mounted'); }, 520);
+      if(lastTrigger) lastTrigger.focus({ preventScroll: true });
+    }
+
+    var cards = document.querySelectorAll('.group-card');
+    for(var c = 0; c < cards.length; c++){
+      (function(card){
+        card.addEventListener('click', function(){
+          openGroup(Number(card.getAttribute('data-group')), card);
+        });
+      })(cards[c]);
+    }
+    viewerCloseBtn.addEventListener('click', closeViewer);
+    document.getElementById('viewerBackdrop').addEventListener('click', closeViewer);
+    document.addEventListener('keydown', function(e){
+      if((e.key === 'Escape' || e.key === 'Esc') && viewerOpen) closeViewer();
     });
   })();
 </script>
