@@ -228,13 +228,7 @@
   .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .gallery figure{ margin:0; overflow:hidden; position:relative; aspect-ratio:4/3; box-shadow:0 18px 44px rgba(90,58,18,.20); }
   .gallery img{ display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.13) saturate(1.04); }
-  .gallery figcaption{
-    position:absolute; left:12px; bottom:12px; font-size:12px; letter-spacing:.14em; color:#fff8ec;
-    background:rgba(38,26,14,.42); border:1px solid rgba(255,244,224,.25);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-    padding:6px 12px; border-radius:999px; corner-shape:squircle;
-  }
-  .gallery-note{ margin-top:14px; font-size:12.5px; color:var(--ink-faint); letter-spacing:.04em; }
+
 
   /* ---------- booking ---------- */
   .book{ margin-top:56px; background:var(--dark-card); color:#f6ecdb; padding:clamp(28px,5.5vw,48px); position:relative; overflow:hidden; box-shadow:0 30px 64px rgba(40,24,6,.35); }
@@ -306,32 +300,6 @@
   }
   .wechat-row .copy-btn{ margin-left:auto; min-height:40px; padding:8px 18px; }
 
-  /* ---------- owner guide (GitHub 发布 + 换图，只有本人操作) ---------- */
-  .owner-guide{ margin-top:40px; padding:6px 22px; }
-  .owner-guide summary{
-    cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px;
-    padding:14px 0; font-size:14px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft);
-  }
-  .owner-guide summary::-webkit-details-marker{ display:none; }
-  .owner-guide summary::after{ content:"展开"; margin-left:auto; font-size:12px; font-weight:500; color:var(--bronze-deep); letter-spacing:.14em; }
-  .owner-guide[open ] summary::after{ content:"收起"; }
-  .owner-guide summary:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; border-radius:8px; }
-  .owner-body{ padding:2px 0 20px; font-size:14px; line-height:1.85; color:var(--ink-soft); }
-  .owner-body h4{
-    margin:22px 0 6px; font-size:15px; font-weight:700; color:var(--ink); letter-spacing:.03em;
-  }
-  .owner-body h4:first-child{ margin-top:6px; }
-  .owner-body ol{ margin:6px 0 0; padding-left:22px; }
-  .owner-body li{ margin:7px 0; }
-  .owner-body p{ margin:8px 0 0; }
-  .owner-body code{
-    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12.5px;
-    background:var(--chip); border:1px solid var(--glass-line);
-    padding:1px 7px; border-radius:8px; corner-shape:squircle; color:var(--ink);
-    word-break:break-all;
-  }
-  .owner-body .url{ font-weight:700; color:var(--bronze-deep); word-break:break-all; }
-
   /* photos are view-only for visitors: no dragging them out of the page */
   .gallery img, .hero-photo img{ -webkit-user-drag:none; user-select:none; -webkit-user-select:none; }
 
@@ -380,7 +348,7 @@
     <header class="hero">
       <span class="kicker">WEDDING PHOTOGRAPHY</span>
       <figure class="hero-photo sq">
-        <img src="assets/hero.jpg" alt="一对新人在树荫下的合影" draggable="false" data-photo="hero" />
+        <img src="assets/hero.jpg" alt="婚礼跟拍作品照片" draggable="false" data-photo="hero" />
       </figure>
     </header>
 
@@ -464,28 +432,24 @@
         </div>
       </section>
 
-      <!-- ===== 参考照片 ===== -->
-      <section class="sec" aria-label="参考照片">
+      <!-- ===== 作品照片 ===== -->
+      <section class="sec" aria-label="作品照片">
         <div class="sec-head">
-          <h3>参考照片</h3>
+          <h3>作品照片</h3>
           <span class="line"></span>
           <span class="en">PHOTOS</span>
         </div>
         <div class="gallery">
           <figure class="sq-sm">
-            <img src="assets/work1.jpg" alt="一对新人在树荫下的合影" loading="lazy" draggable="false" data-photo="work1" />
-            <figcaption>新人合影</figcaption>
+            <img src="assets/work1.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work1" />
           </figure>
           <figure class="sq-sm">
-            <img src="assets/work2.jpg" alt="一对新人牵手站在旧木门前" loading="lazy" draggable="false" data-photo="work2" />
-            <figcaption>牵手</figcaption>
+            <img src="assets/work2.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work2" />
           </figure>
           <figure class="sq-sm">
-            <img src="assets/work3.jpg" alt="新人双手捧着橙色手捧花" loading="lazy" draggable="false" data-photo="work3" />
-            <figcaption>手捧花</figcaption>
+            <img src="assets/work3.jpg" alt="婚礼跟拍作品照片" loading="lazy" draggable="false" data-photo="work3" />
           </figure>
         </div>
-        <p class="gallery-note">本页图片为参考图，非实际拍摄作品。</p>
       </section>
 
       <!-- ===== 问档期 ===== -->
@@ -515,34 +479,6 @@
         <div class="draft sq-xs" id="draft" role="status"></div>
       </section>
     </main>
-
-    <!-- ===== 本人操作说明：客人不用看 ===== -->
-    <details class="owner-guide glass sq-sm">
-      <summary>本人操作说明 · 发到 GitHub 的详细流程 / 怎么换参考图</summary>
-      <div class="owner-body">
-        <h4>一、先把价格表发到 GitHub（免费、不用登录就能打开）</h4>
-        <ol>
-          <li>打开 <code>github.com</code>，用你的账号登录；还没有账号就点右上角 <b>Sign up</b> 注册一个，全程免费。</li>
-          <li>建仓库：点右上角的 <b>「＋」→ New repository</b>（新建仓库）。</li>
-          <li>仓库名（Repository name）填 <code>lhk200637-crypto.github.io</code>，一个字都别错——名字对了，网址才会是这个短地址。</li>
-          <li>下面选 <b>Public</b>（公开，不然客人打不开），然后点最下面的 <b>Create repository</b>（创建）。</li>
-          <li>上传文件：进到仓库页面，点 <b>uploading an existing file</b>（上传已有文件），把价格表的 <code>index.html</code> 和 <code>assets</code> 文件夹一起拖进去，等传完点 <b>Commit changes</b>（提交）。注意：<code>index.html</code> 要放在最外层，别再套一层文件夹。</li>
-          <li>开网页功能：点仓库上方的 <b>Settings（设置）→ 左边 Pages</b>，Source（来源）选 <b>Deploy from a branch</b>，分支选 <b>main</b>、文件夹选 <b>/(root)</b>，点 <b>Save</b>。</li>
-          <li>等 1～2 分钟，打开 <span class="url">https://lhk200637-crypto.github.io</span> ——能直接看到价格表、不用登录，就是成功了。</li>
-          <li>发给客人之前先自己验一遍：把手机 Wi-Fi 关掉用流量打开一次，再让朋友打开一次，两个人都直接看到价格表，再拿这个网址去做二维码。旧的 Muse 链接和旧二维码作废，别再发。</li>
-        </ol>
-        <p>以后改价格、改文字：登录 GitHub → 进这个仓库 → 点开要改的文件 → 点铅笔图标改 → Commit changes，等一分钟网页自动更新，网址和二维码都不用换。</p>
-
-        <h4>二、换参考图（只有你能换，别人动不了）</h4>
-        <ol>
-          <li>参考图一共 4 张：封面大图 1 张 + 作品图 3 张，都放在仓库的 <code>assets</code> 文件夹里，文件名固定：封面大图是 <code>hero.jpg</code>，作品图是 <code>work1.jpg</code>、<code>work2.jpg</code>、<code>work3.jpg</code>。</li>
-          <li>想换哪张，就把新照片改成一模一样的文件名（比如换封面大图就改成 <code>hero.jpg</code>，换第一张作品图就改成 <code>work1.jpg</code>）。</li>
-          <li>登录 GitHub → 进仓库 → 点开 <code>assets</code> 文件夹 → 点右上角 <b>Add file → Upload files</b>，把改好名的新图拖进去，点 <b>Commit changes</b>，同名文件会被直接替换。</li>
-          <li>等一分钟刷新网页，新图就上去了。</li>
-        </ol>
-        <p>为什么别人动不了：看网页谁都能看，但改文件必须登录你的 GitHub 账号，别人没有你的账号密码，连改的入口都进不去；这页上也没有留任何让客人改图的按钮。</p>
-      </div>
-    </details>
 
     <footer>
       <div class="f-contact">微信 <b>K19042778931</b> · 广安 / 邻水</div>
