@@ -530,7 +530,7 @@
             <input type="date" id="wedDate" />
           </div>
           <div class="field">
-            <label for="wedCity">在哪里办</label>
+            <label for="wedCity">早上接亲在哪儿</label>
             <select id="wedCity">
               <option value="广安城区">广安城区（广安区内）</option>
               <option value="广安乡下">广安乡下（广安区外）</option>
@@ -541,7 +541,7 @@
           <button class="gen-btn" id="genBtn" type="button">生成问价的话</button>
           <div class="field field-wide">
             <label for="wedPlace">具体地点</label>
-            <input type="text" id="wedPlace" placeholder="比如：哪个镇、哪个村，或者酒店名字" />
+            <input type="text" id="wedPlace" placeholder="接亲在哪个镇、哪个村，仪式在哪个酒店，写这里" />
           </div>
         </div>
         <div class="draft sq-xs" id="draft" role="status"></div>
@@ -623,9 +623,9 @@
       var loc = citySel.value + place;
       var text;
       if(d){
-        text = '你好，我的婚礼是 ' + d + '，在' + loc + '办。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想问一下那天还有档期吗？';
+        text = '你好，我的婚礼是 ' + d + '，接亲在' + loc + '。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想问一下那天还有档期吗？';
       } else {
-        text = '你好，我婚礼在' + loc + '办，日期还没完全定。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想先了解一下档期怎么定。';
+        text = '你好，我婚礼接亲在' + loc + '，日期还没完全定。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想先了解一下档期怎么定。';
       }
       draft.innerHTML = '';
       var p = document.createElement('div');
