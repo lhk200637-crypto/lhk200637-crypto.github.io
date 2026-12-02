@@ -361,20 +361,6 @@
   }
   .toast.show{ opacity:1; transform:translate(-50%,0); }
 
-  /* ---------- wechat row (inside booking card) ---------- */
-  .wechat-row{
-    position:relative; margin-top:22px;
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    background:rgba(255,246,230,.07); border:1px solid rgba(240,210,160,.22);
-    padding:14px 16px;
-  }
-  .wechat-row .wx-label{ font-size:12px; letter-spacing:.22em; color:#c8ab7f; font-weight:700; }
-  .wechat-row .wx-id{
-    font-family:"Archivo","Noto Sans SC",sans-serif; font-size:19px; font-weight:500;
-    letter-spacing:.06em; color:#f6ecdb;
-  }
-  .wechat-row .copy-btn{ margin-left:auto; min-height:40px; padding:8px 18px; }
-
   /* photos are view-only for visitors: no dragging them out of the page */
   .group-card img, .viewer-grid img, .hero-photo img{ -webkit-user-drag:none; user-select:none; -webkit-user-select:none; }
 
@@ -535,11 +521,6 @@
       <section class="book sq" aria-label="咨询档期">
         <h3>先问一句：那天有空吗？</h3>
         <p class="lead">选好日期和办婚礼的地方，生成一句话，复制了加我微信发我就行。</p>
-        <div class="wechat-row sq-xs">
-          <span class="wx-label">微 信</span>
-          <span class="wx-id">K19042778931</span>
-          <button class="copy-btn" id="copyWx" type="button">复制微信号</button>
-        </div>
         <div class="book-form">
           <div class="field">
             <label for="wedDate">婚礼日期</label>
@@ -560,7 +541,7 @@
     </main>
 
     <footer>
-      <div class="f-contact">微信 <b>K19042778931</b> · 广安 / 邻水</div>
+      <div class="f-contact">广安 / 邻水</div>
       <div class="fbrand wm" role="img" aria-label="ONSAT's SATURDAY STUDIO · K">
         <div class="wm-main">ONSAT&rsquo;s<span class="bar">|</span><span class="k">K</span></div>
         <div class="wm-sub">SATURDAY STUDIO</div>
@@ -626,10 +607,6 @@
         document.body.removeChild(ta);
       }
     }
-
-    document.getElementById('copyWx').addEventListener('click', function(){
-      copyText('K19042778931', '微信号已复制，去微信粘贴加我');
-    });
 
     document.getElementById('genBtn').addEventListener('click', function(){
       var d = fmtDate(dateInput.value);
