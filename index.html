@@ -311,6 +311,7 @@
   }
   .book .lead{ position:relative; margin:12px 0 0; font-size:14.5px; line-height:1.85; color:#d8c6ab; max-width:520px; }
   .book-form{ position:relative; margin-top:26px; display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
+  .field-wide{ grid-column:1 / -1; }
   .field label{ display:block; font-size:12px; letter-spacing:.22em; color:#c8ab7f; font-weight:700; margin-bottom:9px; }
   .field input, .field select{
     width:100%; box-sizing:border-box; height:52px; min-height:52px;
@@ -320,6 +321,7 @@
     transition:border-color .2s ease, background .2s ease;
   }
   .field input[type="date"]{ color-scheme:dark; }
+  .field input::placeholder{ color:rgba(246,236,219,.42); }
   .field select{
     appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:38px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23c8ab7f' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -380,7 +382,8 @@
     .flow{ grid-template-columns:1fr 1fr; }
     .groups{ grid-template-columns:1fr; }
     .book-form{ grid-template-columns:1fr; }
-    .gen-btn{ width:100%; }
+    .field-wide{ order:3; }
+    .gen-btn{ width:100%; order:4; }
     .price-num{ text-align:left; }
     .topbar .area{ display:none; }
   }
@@ -536,6 +539,10 @@
             </select>
           </div>
           <button class="gen-btn" id="genBtn" type="button">生成问价的话</button>
+          <div class="field field-wide">
+            <label for="wedPlace">具体地点</label>
+            <input type="text" id="wedPlace" placeholder="比如：哪个镇、哪个村，或者酒店名字" />
+          </div>
         </div>
         <div class="draft sq-xs" id="draft" role="status"></div>
       </section>
@@ -575,6 +582,7 @@
   (function(){
     var dateInput = document.getElementById('wedDate');
     var citySel = document.getElementById('wedCity');
+    var placeInput = document.getElementById('wedPlace');
     var draft = document.getElementById('draft');
     var toast = document.getElementById('toast');
     var toastTimer = null;
@@ -611,12 +619,13 @@
 
     document.getElementById('genBtn').addEventListener('click', function(){
       var d = fmtDate(dateInput.value);
-      var city = citySel.value;
+      var place = placeInput.value.replace(/^\s+|\s+$/g, '');
+      var loc = citySel.value + place;
       var text;
       if(d){
-        text = '你好，我的婚礼是 ' + d + '，在' + city + '办。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想问一下那天还有档期吗？';
+        text = '你好，我的婚礼是 ' + d + '，在' + loc + '办。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想问一下那天还有档期吗？';
       } else {
-        text = '你好，我婚礼在' + city + '办，日期还没完全定。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想先了解一下档期怎么定。';
+        text = '你好，我婚礼在' + loc + '办，日期还没完全定。看到你的婚礼跟拍是 ¥1180（精修50张、底片全送），想先了解一下档期怎么定。';
       }
       draft.innerHTML = '';
       var p = document.createElement('div');
